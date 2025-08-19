@@ -4,7 +4,7 @@ import cancionesRouter from "./routers/canciones.js";
 const app = express();
 
 //middlewares
-app.use(express.json());
+app.use(express.json()); //req.body
 
 //rutas
 app.use("/canciones", cancionesRouter);
