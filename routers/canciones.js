@@ -16,6 +16,14 @@ router.get("/", async (req, res) => {
 //repertorio.
 router.post("/", async (req, res) => {
   try {
+    const { cancion, artista, tono } = req.body;
+
+    // Validación simple
+    if (!cancion || !artista || !tono) {
+      return res
+        .status(400)
+        .json({ error_message: "Faltan campos requeridos" });
+    }
     res.json(await postCancion(req.body));
   } catch (error) {
     console.error("Error al agregar cancion:", error);
