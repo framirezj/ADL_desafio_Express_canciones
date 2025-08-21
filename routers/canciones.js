@@ -16,14 +16,6 @@ router.get("/", async (req, res) => {
 //repertorio.
 router.post("/", async (req, res) => {
   try {
-    const { cancion, artista, tono } = req.body;
-
-    // Validación simple
-    if (!cancion || !artista || !tono) {
-      return res
-        .status(400)
-        .json({ error_message: "Faltan campos requeridos" });
-    }
     res.status(201).json(await createSong(req.body));
   } catch (error) {
     console.error("Error al agregar cancion:", error);
@@ -37,27 +29,8 @@ actualiza manipulando el JSON local.
 */
 router.put("/:id", async (req, res) => {
   try {
-    const { cancion, artista, tono } = req.body
-    const id = req.params.id
-
-    // Validación simple
-    if (!cancion || !artista || !tono) {
-      return res
-        .status(400)
-        .json({ error_message: "Faltan campos requeridos" });
-    }
-
-    const songs = await getSongs()
-    const song = songs.find(song => song.id === id)
-    if (!song) {
-      return res.status(404).json({ error_message: "No se encuentra el registro" })
-    }
-
     //editar
-    const payload = { cancion, artista, tono }
-    const updatedSong = await updateSong(id, payload)
-
-    res.status(200).json(updatedSong)
+    res.status(200).json(await updateSong(req.params.id, req.body))
 
   } catch (error) {
     console.error("Error al editar canción:", error)
@@ -73,24 +46,16 @@ repertorio.
 
 router.delete("/", async (req, res) => {
   try {
-    const id = req.query.id
-
-    const songs = await getSongs()
-    const song = songs.find(song => song.id === id)
-    if (!song) {
-      return res.status(404).json({ error_message: "No se encuentra el registro" })
-    }
-
-    await deleteSong(id)
+    await deleteSong(req.query.id)
 
     res.json(
       {
-        message: `Registro con el id: ${id}, eliminado correctamente.`
+        message: `Registro con el id: ${req.query.id}, eliminado correctamente.`
       }
     )
   } catch (error) {
     console.error("Error al eliminar el registro", error)
-    res.status(500).json({error_message: "Error interno del servidor."})
+    res.status(500).json({ error_message: "Error interno del servidor." })
   }
 })
 

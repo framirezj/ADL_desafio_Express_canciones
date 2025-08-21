@@ -10,9 +10,10 @@ export async function getSongs() {
 
 export async function createSong(payload) {
     /* formato: { cancion: 'A Dios le Pido', artista: 'Juanes', tono: 'Bm' } */
-    const { cancion, artista, tono } = payload;
 
-    const nuevo = { cancion, artista, tono, id: nanoid() };
+    payload = await validaBody(payload)
+
+    const nuevo = {...payload, id: nanoid()}
 
     //obtengo las canciones para guardar la nueva
     let canciones = await getSongs();
@@ -27,9 +28,12 @@ export async function createSong(payload) {
 
 export async function updateSong(id, payload) {
 
+    await validaId(id)
+    const editedSong = await validaBody(payload)
+
     let songs = await getSongs()
 
-    const newSongs = songs.map(song => song.id === id ? { ...song, ...payload } : song)
+    const newSongs = songs.map(song => song.id === id ? { ...song, ...editedSong } : song)
 
     await writeFile(FILE, JSON.stringify(newSongs, null, 2))
 
@@ -38,11 +42,38 @@ export async function updateSong(id, payload) {
 }
 
 export async function deleteSong(id) {
-    
+
+    await validaId(id)
+
     const songs = await getSongs()
 
     const newSongs = songs.filter(song => song.id !== id)
 
     await writeFile(FILE, JSON.stringify(newSongs, null, 2))
 
+}
+
+
+
+async function validaId(id) {
+    const songs = await getSongs()
+    const song = songs.find(song => song.id === id)
+    if (!song) {
+        const error = new Error("No se encuentra el registro");
+        error.statusCode = 404; // 👈 agregamos el código HTTP
+        throw error;
+    }
+}
+
+async function validaBody(payload) {
+    const { cancion, artista, tono } = payload;
+
+    // Validación simple
+    if (!cancion || !artista || !tono) {
+        const error = new Error("Faltan campos requeridos");
+        error.statusCode = 400; // 👈 agregamos el código HTTP
+        throw error;
+    }
+
+    return { cancion, artista, tono }
 }
