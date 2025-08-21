@@ -1,128 +1,128 @@
 [
   {
     "id": "1",
-    "cancion": "A Dios le Pido",
+    "titulo": "A Dios le Pido",
     "artista": "Juanes",
     "tono": "Bm"
   },
   {
     "id": "2",
-    "cancion": "La Camisa Negra",
+    "titulo": "La Camisa Negra",
     "artista": "Juanes",
     "tono": "Am"
   },
   {
     "id": "3",
-    "cancion": "Despacito",
+    "titulo": "Despacito",
     "artista": "Luis Fonsi",
     "tono": "Bm"
   },
   {
     "id": "4",
-    "cancion": "Bailando",
+    "titulo": "Bailando",
     "artista": "Enrique Iglesias",
     "tono": "A"
   },
   {
     "id": "5",
-    "cancion": "Vivir Mi Vida",
+    "titulo": "Vivir Mi Vida",
     "artista": "Marc Anthony",
     "tono": "Am"
   },
   {
     "id": "6",
-    "cancion": "La Bicicleta",
+    "titulo": "La Bicicleta",
     "artista": "Shakira",
     "tono": "G"
   },
   {
     "id": "7",
-    "cancion": "Hips Don't Lie",
+    "titulo": "Hips Don't Lie",
     "artista": "Shakira",
     "tono": "Am"
   },
   {
     "id": "8",
-    "cancion": "Gasolina",
+    "titulo": "Gasolina",
     "artista": "Daddy Yankee",
     "tono": "F#m"
   },
   {
     "id": "9",
-    "cancion": "Con Calma",
+    "titulo": "Con Calma",
     "artista": "Daddy Yankee",
     "tono": "C#m"
   },
   {
     "id": "10",
-    "cancion": "Propuesta Indecente",
+    "titulo": "Propuesta Indecente",
     "artista": "Romeo Santos",
     "tono": "Dm"
   },
   {
     "id": "11",
-    "cancion": "Me Gustas Tú",
+    "titulo": "Me Gustas Tú",
     "artista": "Manu Chao",
     "tono": "G"
   },
   {
     "id": "12",
-    "cancion": "La Gozadera",
+    "titulo": "La Gozadera",
     "artista": "Gente de Zona",
     "tono": "A"
   },
   {
     "id": "13",
-    "cancion": "El Perdón",
+    "titulo": "El Perdón",
     "artista": "Nicky Jam",
     "tono": "Bm"
   },
   {
     "id": "14",
-    "cancion": "Dákiti",
+    "titulo": "Dákiti",
     "artista": "Bad Bunny",
     "tono": "F#m"
   },
   {
     "id": "15",
-    "cancion": "Tusa",
+    "titulo": "Tusa",
     "artista": "Karol G",
     "tono": "Cm"
   },
   {
     "id": "16",
-    "cancion": "Lamento Boliviano",
+    "titulo": "Lamento Boliviano",
     "artista": "Enanitos Verdes",
     "tono": "Em"
   },
   {
     "id": "17",
-    "cancion": "Rayando el Sol",
+    "titulo": "Rayando el Sol",
     "artista": "Maná",
     "tono": "E"
   },
   {
     "id": "18",
-    "cancion": "Oye Mi Amor",
+    "titulo": "Oye Mi Amor",
     "artista": "Maná",
     "tono": "D"
   },
   {
     "id": "19",
-    "cancion": "La Playa",
+    "titulo": "La Playa",
     "artista": "Myke Towers",
     "tono": "G#m"
   },
   {
     "id": "20",
-    "cancion": "Hawái",
+    "titulo": "Hawái",
     "artista": "Maluma",
     "tono": "Bbm"
   },
   {
-    "cancion": "brr brr patapim",
+    "titulo": "brr brr",
     "artista": "patapim",
-    "tono": "Bm",
-    "id": "IC7Vw7ceD3iQ4Z8BlKc9s"
+    "tono": "Cm",
+    "id": "N_Yrzsn8AnZ7KXjh6AfDY"
   }
 ]

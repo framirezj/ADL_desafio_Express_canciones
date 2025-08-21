@@ -66,14 +66,14 @@ async function validaId(id) {
 }
 
 async function validaBody(payload) {
-    const { cancion, artista, tono } = payload;
+    const { titulo, artista, tono } = payload;
 
     // Validación simple
-    if (!cancion || !artista || !tono) {
+    if (!titulo || !artista || !tono) {
         const error = new Error("Faltan campos requeridos");
         error.statusCode = 400; // 👈 agregamos el código HTTP
         throw error;
     }
 
-    return { cancion, artista, tono }
+    return { titulo, artista, tono }
 }
