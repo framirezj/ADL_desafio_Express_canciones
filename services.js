@@ -1,28 +1,39 @@
-import { nanoid } from 'nanoid';
-import { readFile, writeFile } from 'node:fs/promises';
+import { nanoid } from "nanoid";
+import { NOTFOUND } from "node:dns";
+import { readFile, writeFile } from "node:fs/promises";
 
 const FILE = "./repertorio.json";
 
-export async function getCanciones() {
-    const fsResponse = await readFile(FILE, "utf-8")
-    return JSON.parse(fsResponse)
-    
+export async function getSongs() {
+    const fsResponse = await readFile(FILE, "utf-8");
+    return JSON.parse(fsResponse);
 }
 
-export async function postCancion(payload) {
+export async function createSong(payload) {
     /* formato: { cancion: 'A Dios le Pido', artista: 'Juanes', tono: 'Bm' } */
+    const { cancion, artista, tono } = payload;
 
-    const nuevo = {...payload, id: nanoid()}  
+    const nuevo = { cancion, artista, tono, id: nanoid() };
 
     //obtengo las canciones para guardar la nueva
-    let canciones = await getCanciones()
+    let canciones = await getSongs();
 
-    canciones.push(nuevo)
+    canciones.push(nuevo);
 
     //add al archivo como json
-    await writeFile(FILE, JSON.stringify(canciones))
-    
-    return nuevo
+    await writeFile(FILE, JSON.stringify(canciones));
+
+    return nuevo;
 }
 
+export async function updateSong(id, payload) {
 
+    let songs = await getSongs()
+
+    const newSongs = songs.map(song => song.id === id ? { ...song, ...payload } : song)
+
+    await writeFile(FILE, JSON.stringify(newSongs))
+
+    return newSongs.find(song => song.id === id)
+
+}
