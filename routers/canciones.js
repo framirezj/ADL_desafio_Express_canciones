@@ -71,9 +71,9 @@ router.put("/:id", async (req, res) => {
 repertorio.
 */
 
-router.delete("/:id", async (req, res) => {
+router.delete("/", async (req, res) => {
   try {
-    const id = req.params.id
+    const id = req.query.id
 
     const songs = await getSongs()
     const song = songs.find(song => song.id === id)
