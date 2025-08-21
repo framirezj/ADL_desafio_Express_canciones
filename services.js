@@ -1,5 +1,4 @@
 import { nanoid } from "nanoid";
-import { NOTFOUND } from "node:dns";
 import { readFile, writeFile } from "node:fs/promises";
 
 const FILE = "./repertorio.json";
@@ -35,5 +34,15 @@ export async function updateSong(id, payload) {
     await writeFile(FILE, JSON.stringify(newSongs))
 
     return newSongs.find(song => song.id === id)
+
+}
+
+export async function deleteSong(id) {
+    
+    const songs = await getSongs()
+
+    const newSongs = songs.filter(song => song.id !== id)
+
+    await writeFile(FILE, JSON.stringify(newSongs))
 
 }

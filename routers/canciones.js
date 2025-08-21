@@ -1,5 +1,5 @@
 import express from "express";
-import { getSongs, createSong, updateSong } from "../services.js";
+import { getSongs, createSong, updateSong, deleteSong } from "../services.js";
 const router = express.Router();
 
 //● GET /canciones : Devuelve un JSON con las canciones registradas en el repertorio
@@ -67,9 +67,31 @@ router.put("/:id", async (req, res) => {
 })
 
 /*
-
 ● DELETE /canciones/:id : Recibe por queryString el id de una canción y la elimina del
 repertorio.
 */
+
+router.delete("/:id", async (req, res) => {
+  try {
+    const id = req.params.id
+
+    const songs = await getSongs()
+    const song = songs.find(song => song.id === id)
+    if (!song) {
+      return res.status(404).json({ error_message: "No se encuentra el registro" })
+    }
+
+    await deleteSong(id)
+
+    res.json(
+      {
+        message: `Registro con el id: ${id}, eliminado correctamente.`
+      }
+    )
+  } catch (error) {
+    console.error("Error al eliminar el registro", error)
+    res.status(500).json({error_message: "Error interno del servidor."})
+  }
+})
 
 export default router;
