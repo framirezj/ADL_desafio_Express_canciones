@@ -24,7 +24,7 @@ router.post("/", async (req, res) => {
         .status(400)
         .json({ error_message: "Faltan campos requeridos" });
     }
-    res.json(await createSong(req.body));
+    res.status(201).json(await createSong(req.body));
   } catch (error) {
     console.error("Error al agregar cancion:", error);
     res.status(500).json({ error_message: "No se pudo agregar la canción" });
@@ -57,7 +57,7 @@ router.put("/:id", async (req, res) => {
     const payload = { cancion, artista, tono }
     const updatedSong = await updateSong(id, payload)
 
-    res.json(updatedSong)
+    res.status(200).json(updatedSong)
 
   } catch (error) {
     console.error("Error al editar canción:", error)
