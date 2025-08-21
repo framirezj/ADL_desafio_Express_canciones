@@ -20,7 +20,7 @@ export async function createSong(payload) {
     canciones.push(nuevo);
 
     //add al archivo como json
-    await writeFile(FILE, JSON.stringify(canciones));
+    await writeFile(FILE, JSON.stringify(canciones, null, 2));
 
     return nuevo;
 }
@@ -31,7 +31,7 @@ export async function updateSong(id, payload) {
 
     const newSongs = songs.map(song => song.id === id ? { ...song, ...payload } : song)
 
-    await writeFile(FILE, JSON.stringify(newSongs))
+    await writeFile(FILE, JSON.stringify(newSongs, null, 2))
 
     return newSongs.find(song => song.id === id)
 
@@ -43,6 +43,6 @@ export async function deleteSong(id) {
 
     const newSongs = songs.filter(song => song.id !== id)
 
-    await writeFile(FILE, JSON.stringify(newSongs))
+    await writeFile(FILE, JSON.stringify(newSongs, null, 2))
 
 }
